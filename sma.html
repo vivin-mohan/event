@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Student Events Hub - Home</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    body {
+      background: #f0f4fa;
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+    }
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #01579b;
+      color: #fff;
+      padding: 18px 30px;
+      position: relative;
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .logo-img {
+      width: 48px;
+      height: 48px;
+      background: #fff;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5em;
+      color: #01579b;
+      font-weight: bold;
+    }
+    .logo-title {
+      font-size: 1.5em;
+      font-weight: bold;
+      letter-spacing: 1px;
+    }
+    .settings {
+      position: absolute;
+      right: 30px;
+      top: 50%;
+      transform: translateY(-50%);
+      cursor: pointer;
+      font-size: 1.7em;
+      background: none;
+      border: none;
+      color: #fff;
+    }
+    .settings-menu {
+      display: none;
+      position: absolute;
+      right: 30px;
+      top: 60px;
+      background: #fff;
+      color: #333;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+      min-width: 160px;
+      z-index: 10;
+    }
+    .settings-menu a {
+      display: block;
+      padding: 12px 18px;
+      text-decoration: none;
+      color: #01579b;
+      border-bottom: 1px solid #eee;
+      font-weight: 500;
+    }
+    .settings-menu a:last-child {
+      border-bottom: none;
+    }
+    .settings-menu a:hover {
+      background: #f0f4fa;
+    }
+    .search-bar {
+      display: flex;
+      justify-content: center;
+      margin: 30px 0 20px 0;
+    }
+    .search-bar input {
+      width: 320px;
+      padding: 12px 16px;
+      border-radius: 8px 0 0 8px;
+      border: 1px solid #01579b;
+      font-size: 1em;
+      outline: none;
+    }
+    .search-bar button {
+      padding: 12px 20px;
+      border-radius: 0 8px 8px 0;
+      border: 1px solid #01579b;
+      background: #01579b;
+      color: #fff;
+      font-size: 1em;
+      cursor: pointer;
+      font-weight: bold;
+      transition: background 0.2s;
+    }
+    .search-bar button:hover {
+      background: #013a63;
+    }
+    .departments {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 28px;
+      justify-content: center;
+      padding: 20px 10px 40px 10px;
+    }
+    .dept-card {
+      background: #fff;
+      border-radius: 10px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+      width: 180px;
+      text-align: center;
+      padding: 24px 10px;
+      cursor: pointer;
+      transition: transform 0.2s;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .dept-card:hover {
+      transform: translateY(-5px) scale(1.04);
+      background: #e3eaf6;
+    }
+    .dept-logo {
+      width: 60px;
+      height: 60px;
+      background: #01579b;
+      color: #fff;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5em;
+      margin-bottom: 12px;
+      font-weight: bold;
+    }
+    .dept-title {
+      font-size: 1.1em;
+      font-weight: bold;
+      color: #01579b;
+    }
+    @media (max-width: 700px) {
+      .header {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 18px 10px;
+      }
+      .settings, .settings-menu {
+        right: 10px;
+      }
+      .departments {
+        gap: 16px;
+      }
+      .dept-card {
+        width: 90vw;
+        max-width: 300px;
+      }
+      .search-bar input {
+        width: 60vw;
+        min-width: 120px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <div class="logo">
+      <div class="logo-img">SEH</div>
+      <span class="logo-title">Student Events Hub</span>
+    </div>
+    <button class="settings" id="settingsBtn" title="Settings">&#9881;</button>
+    <div class="settings-menu" id="settingsMenu">
+      <a href="#">Profile</a>
+      <a href="#">Notifications</a>
+      <a href="#">Logout</a>
+    </div>
+  </div>
+  <div class="search-bar">
+    <input type="text" id="searchInput" placeholder="Search department events...">
+    <button onclick="searchDept()">Search</button>
+  </div>
+  <div class="departments" id="departments">
+    <div class="dept-card" data-dept="CSE">
+      <div class="dept-logo">CSE</div>
+      <div class="dept-title">Computer Science</div>
+    </div>
+    <div class="dept-card" data-dept="AI">
+      <div class="dept-logo">AI</div>
+      <div class="dept-title">Artificial Intelligence</div>
+    </div>
+    <div class="dept-card" data-dept="ECE">
+      <div class="dept-logo">ECE</div>
+      <div class="dept-title">Electronics & Comm.</div>
+    </div>
+    <div class="dept-card" data-dept="IT">
+      <div class="dept-logo">IT</div>
+      <div class="dept-title">Information Tech</div>
+    </div>
+    <div class="dept-card" data-dept="AIDS">
+      <div class="dept-logo">AIDS</div>
+      <div class="dept-title">AI & Data Science</div>
+    </div>
+    <div class="dept-card" data-dept="EEE">
+      <div class="dept-logo">EEE</div>
+      <div class="dept-title">Electrical Engg</div>
+    </div>
+    <div class="dept-card" data-dept="MECH">
+      <div class="dept-logo">MECH</div>
+      <div class="dept-title">Mechanical Engg</div>
+    </div>
+    <div class="dept-card" data-dept="CIVIL">
+      <div class="dept-logo">CIVIL</div>
+      <div class="dept-title">Civil Engg</div>
+    </div>
+    <!-- Add more departments as needed -->
+  </div>
+  <script>
+    // Settings menu toggle
+    const settingsBtn = document.getElementById('settingsBtn');
+    const settingsMenu = document.getElementById('settingsMenu');
+    settingsBtn.onclick = function() {
+      settingsMenu.style.display = settingsMenu.style.display === 'block' ? 'none' : 'block';
+    };
+    window.onclick = function(event) {
+      if (!event.target.matches('#settingsBtn')) {
+        settingsMenu.style.display = 'none';
+      }
+    };
+
+    // Department search
+    function searchDept() {
+      const query = document.getElementById('searchInput').value.trim().toLowerCase();
+      const cards = document.querySelectorAll('.dept-card');
+      cards.forEach(card => {
+        const dept = card.getAttribute('data-dept').toLowerCase();
+        const title = card.querySelector('.dept-title').textContent.toLowerCase();
+        if (dept.includes(query) || title.includes(query) || query === '') {
+          card.style.display = 'flex';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    }
+    // Optional: Enter key triggers search
+    document.getElementById('searchInput').addEventListener('keyup', function(e) {
+      if (e.key === 'Enter') searchDept();
+    });
+  </script>
+</body>
+</html>

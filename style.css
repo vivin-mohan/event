@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Student Hub</title>
+  <!DOCTYPE html>
+<html>
+<head>
+  <title>Center Image</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      display: flex;
+      justify-content: center; /* horizontal center */
+      align-items: center;     /* vertical center */
+      height: 100vh;           /* full page height */
+      background-color: #f0f0f0;
+    }
+  </style>
+</head>
+<body>
+  <img src="logo.jpg" alt="Centered Photo" width="300">
+  <button type="h.html">HOME</button>
+</body>
+</html>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #d0eb0a;
+      margin: 0;
+      padding: 20px;
+    }
+    h1 {
+      color: #333;
+    }
+    p {
+      color: #d80404;
+    }
+    a {
+      color: #0066cc;
+      text-decoration: none;
+    }
+    a:hover {
+      text-decoration: underline;
+    }     
+    <a href="http://127.0.0.1:5500/h.html" <target="_blank">Home</a>
+   
+
+  </body>
+</html>

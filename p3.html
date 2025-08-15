@@ -1,0 +1,134 @@
+<html lang="en">
+<head>
+   
+
+  <style>
+    body {
+      background-color: #78a9f8;
+      font-family: Arial;
+      padding: 20px;
+    }
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+
+    .top-bar a {
+      text-decoration: none;
+      padding: 10px 20px;
+      background-color: #01579b;
+      color: white;
+      border-radius: 5px;
+    }
+    form {
+      max-width: 600px;
+      margin: auto;
+      background: rgb(240, 238, 238);
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 2px 2px 8px rgba(244, 242, 242, 0.1);
+    }
+    input, select {
+      width: 95%;
+      margin-bottom: 15px;
+      padding: 9.5px;
+    }
+    button {
+      background-color: #01579b;
+      color: white;
+      padding: 8px;
+      border: none;
+      width: 100%;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+      <div class="top-bar">
+    <a href="p2.html">Back</a>
+    <a href="admin.html">Admin</a>
+  </div>
+
+  
+    <form action="https://api.web3forms.com/submit" method="POST" class="contact-inputs">
+        <div class="contact-left-title">
+            <h2>upload new event</h2>
+        </div>
+<div>
+      <label>Upload Photo:</label>
+
+
+    <input type="file" name="eventPhoto" accept="image/*">
+    <label>Name:</label> 
+    <input type="text" name="name" class="contact-inputs" required>
+
+    <label>Phone Number:</label>
+    <input type="number" name="phone"class="contact-inputs" required>
+ 
+     <label> Email:</label>
+    <input type="email" name="Email" class="contact-inputs" required>
+ 
+
+    <label>Department:</label>
+    <select name="department" class="contact-inputs" required>
+ 
+            <option>common</option>
+            <option>CSE</option>
+            <option>IT</option>
+            <option>AIDS</option>
+            <option>AIML</option>
+            <option>AI</option>
+            <option>DS</option>
+            <option>ECE</option>
+            <option>EEE</option>
+            <option>MECH</option>
+    </select>
+
+    <label>College Name:</label>
+    <input type="text" name="college"  class="contact-inputs" required>
+ 
+
+     <label>College Location:</label>
+    <input type="text" name="college "  class="contact-inputs" required>
+
+
+    <label>Payment UPI ID:</label>
+    <input type="text" name="UPI ID" class="contact-inputs" required>
+
+
+
+  <title>Event Date Form</title>
+
+    <label for="startDate">Start Date:</label>
+    <input type="date" id="startDate" name="startDate" class="contact-inputs" required>
+<br><br>
+
+    <label for="endDate">End Date:</label>
+    <input type="date" id="endDate" name="endDate"  class="contact-inputs" required>
+<br><br>
+  <button type="submit">Send for Approval</button>
+
+
+    
+      
+    
+
+        <input type="hidden" name="access_key" value="489b4841-4204-477b-a968-d691ff9082b8">
+
+    
+
+    
+
+    
+
+  </form>
+    
+</a>
+
+  </form>
+
+
+</body>
+</html>

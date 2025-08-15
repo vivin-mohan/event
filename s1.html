@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8" />
+    <title>
+        Registration Form
+    </title>
+</head>
+<body>
+    <div class="form-container">
+        <form action="https://api.web3forms.com/submit" method="POST"></form>
+        <h2>Student Competition Registration</h2>
+        <form action="#" method="post">
+            <label for="name">Full Name:</label>
+            <input type="text" id="name" name="name" required>
+
+            <label for="age">Age:</label>
+            <input type="number" id="age" name="age" required>
+
+            <label for="gender">Gender:</label>
+            <select id="gender" name="gender" required>
+                <option value="">--Select--</option>
+                <option value="Male">Male</option>
+                <option value="Female">Female</option>
+                <option value="Other">Other</option>
+            </select>
+
+            <label for="email">Email ID:</label>
+            <input type="email" id="email" name="email" required>
+
+            <label for="phone">Phone Number:</label>
+            <input type="tel" id="phone" name="phone" pattern="[0-9]{10}" required>
+
+            <label for="category">Competition Category:</label>
+            <select id="category" name="category" required>
+                <option value="">--Select--</option>
+                <option value="Drawing">Drawing</option>
+                <option value="Essay">Essay</option>
+                <option value="Speech">Speech</option>
+                <option value="Quiz">Quiz</option>
+            </select>
+                    <input type="hidden" name="access_key" value="63b1c67d-8ada-41d3-bdf5-c848c325f23c">
+
+            <input type="submit" class="submit-btn" value="Register">
+
+        </form>
+    </div>
+</body>
+</html>
